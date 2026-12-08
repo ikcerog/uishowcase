@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Showroom · jg-ui-showroom</title>
+  <meta name="description" content="A showcase of third-party themed UI kits, each with a kitchen-sink page." />
+  <style>
+    :root {
+      --bg: #0b0d12; --panel: #141821; --line: #262c3a; --text: #e8ebf3; --mute: #8f98ad;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); background: var(--bg);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-image:
+        radial-gradient(900px 500px at 12% -10%, rgba(255,153,0,.12), transparent 60%),
+        radial-gradient(900px 500px at 92% 0%, rgba(90,120,255,.14), transparent 60%);
+      background-repeat: no-repeat;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 56px 24px 72px; }
+    header h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.02em; }
+    header p { margin: 0; color: var(--mute); max-width: 62ch; }
+    .tag { display: inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; margin-bottom: 14px; }
+    .grid { display: grid; gap: 22px; margin-top: 40px; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
+    .card {
+      --accent: #8aa4ff;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 1px var(--accent) inset; }
+    .shot { position: relative; aspect-ratio: 16 / 10; background: #000; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .shot img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .shot::after { content: ""; z-index: 2; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.35)); pointer-events: none; }
+    .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .franchise { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .card h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--mute); font-size: .95rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .chip { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: #c9d0e0; }
+    .actions { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: .92rem;
+      padding: 9px 16px; border-radius: 10px; background: var(--accent); color: #0b0d12; border: 1px solid transparent;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn.ghost:hover { border-color: var(--accent); }
+    .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+    .status { font-size: 12px; color: var(--mute); }
+    .status b { color: var(--accent); }
+    .c-lcars { --accent: #ff9966; }
+    .c-materia { --accent: #5ce4e8; }
+    .c-warcraftcn { --accent: #f0c24b; }
+    .c-wc3react { --accent: #c47bff; }
+    .c-snes { --accent: #e0463c; }
+    .fallback { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; letter-spacing: .08em;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 35%, #000), #000); color: #fff; }
+    .note { margin-top: 48px; padding: 18px 20px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--mute); font-size: .92rem; }
+    .note b { color: var(--text); }
+    footer { margin-top: 36px; color: var(--mute); font-size: .85rem; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="tag">Internal · third-party kits only</span>
+      <h1>UI Showroom</h1>
+      <p>A hands-on gallery of themed UI kits for React, Next.js and plain CSS. Each kit gets a kitchen-sink page that exercises its components in one place. None of these were built by us.</p>
+    </header>
+
+    <div class="grid">
+      <article class="card c-warcraftcn">
+        <div class="shot"><div class="fallback">WARCRAFTCN</div><img src="/jg-ui-showroom/previews/warcraftcn.png" alt="warcraftcn/ui kitchen sink preview" onerror="this.remove()" /></div>
+        <div class="body">
+          <div class="franchise">Warcraft III</div>
+          <h2>warcraftcn/ui</h2>
+          <p>Warcraft III–style components with faction skins (Human, Orc, Night Elf, Undead): stone-framed buttons, parchment toasts, rarity tooltips.</p>
+          <div class="chips"><span class="chip">React / Next.js</span><span class="chip">Tailwind 4</span><span class="chip">Radix</span><span class="chip">shadcn-style copy-paste</span><span class="chip">MIT</span><span class="chip">18 components</span></div>
+          <div class="actions">
+            <a class="btn" href="/jg-ui-showroom/warcraftcn.html">Open kitchen sink →</a>
+            <a class="btn ghost" href="https://www.warcraftcn.com/docs" target="_blank" rel="noopener noreferrer">Docs</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-lcars">
+        <div class="shot"><div class="fallback">LCARS CORE</div><img src="/jg-ui-showroom/previews/lcars.png" alt="LCARS Core kitchen sink preview" onerror="this.remove()" /></div>
+        <div class="body">
+          <div class="franchise">Star Trek</div>
+          <h2>LCARS Core</h2>
+          <p>Themeable LCARS design system: elbows, bars, gauges, starmaps, MSD and live telemetry. Eight era/faction skins from TNG to Klingon.</p>
+          <div class="chips"><span class="chip">Framework-agnostic CSS</span><span class="chip">React wrappers</span><span class="chip">Angular wrappers</span><span class="chip">Storybook</span><span class="chip">MIT</span></div>
+          <div class="actions">
+            <a class="btn" href="/jg-ui-showroom/lcars.html">Open kitchen sink →</a>
+            <a class="btn ghost" href="https://www.fantasymaps.org/lcars-core/?path=/story/introduction--welcome" target="_blank" rel="noopener noreferrer">Storybook</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-materia">
+        <div class="shot"><div class="fallback">MATERIA UI</div><img src="/jg-ui-showroom/previews/materia.png" alt="Materia UI kitchen sink preview" onerror="this.remove()" /></div>
+        <div class="body">
+          <div class="franchise">Final Fantasy VII</div>
+          <h2>Materia UI</h2>
+          <p>1997 PlayStation FF7 menus rebuilt for React 19: gradient windows, gauges, pixel fonts, hand cursor, and menu sound effects. Six window colour themes.</p>
+          <div class="chips"><span class="chip">React 19</span><span class="chip">Plain CSS package</span><span class="chip">45 components</span><span class="chip">Web Audio SFX</span><span class="chip">MIT</span></div>
+          <div class="actions">
+            <a class="btn" href="/jg-ui-showroom/materia.html">Open kitchen sink →</a>
+            <a class="btn ghost" href="https://github.com/bruceblay/materia-ui" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-snes">
+        <div class="shot"><div class="fallback">SNES.CSS</div><img src="/jg-ui-showroom/previews/snes.png" alt="SNES.css kitchen sink preview" onerror="this.remove()" /></div>
+        <div class="body">
+          <div class="franchise">Super Nintendo (SNES)</div>
+          <h2>SNES.css</h2>
+          <p>16-bit Super Nintendo look in pure CSS: pixel-bordered containers, buttons, inputs, selects, checkboxes, radios, range sliders, lists and quotes, with a Press Start 2P font and a colour palette per component.</p>
+          <div class="chips"><span class="chip">Pure CSS</span><span class="chip">Framework-agnostic</span><span class="chip">Class-based</span><span class="chip">Press Start 2P</span><span class="chip">MIT</span></div>
+          <div class="actions">
+            <a class="btn" href="/jg-ui-showroom/snes.html">Open kitchen sink →</a>
+            <a class="btn ghost" href="https://github.com/devMiguelCarrero/snes.css" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-wc3react">
+        <div class="shot"><div class="fallback">REACT-WARCRAFT-UI</div></div>
+        <div class="body">
+          <div class="franchise">Warcraft III</div>
+          <h2>react-warcraft-ui</h2>
+          <p>Closest-to-the-game take: glue screens, ESC menu, command card, HUD and animated 3D hero portraits (WebGL).</p>
+          <div class="chips"><span class="chip">React + TypeScript</span><span class="chip">WebGL</span><span class="chip">31 components</span><span class="chip">GitHub Packages</span></div>
+          <p class="status"><b>Not embedded.</b> It needs game textures, models and fonts extracted from a licensed Warcraft III install, which are not in the repo or on public npm.</p>
+          <div class="actions">
+            <a class="btn" href="https://sektant.dev/warcraft-ui/" target="_blank" rel="noopener noreferrer">Author's live demo ↗</a>
+            <a class="btn ghost" href="https://sektant.dev/projects/react-warcraft-ui/" target="_blank" rel="noopener noreferrer">Project page</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="note">
+      <b>How kits are absorbed.</b> Each kit is installed from its published package (or vendored from its repo when it ships as copy-paste source),
+      built into its own page so global styles never collide, and served with every font, sprite and image bundled locally. No page here calls an outside service.
+      Franchise names and artwork belong to their owners; these are fan-made kits shown for internal evaluation only.
+    </div>
+    <footer>jg-ui-showroom · internal</footer>
+  </div>
+</body>
+</html>
